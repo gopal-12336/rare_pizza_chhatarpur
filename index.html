@@ -1,1 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rare Pizza Chhatarpur | Fresh & Tasty 100% Veg Pizza</title>
+  <link rel="icon" type="image/png" href="rare_pizza_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <img src="rare_pizza_logo.png" alt="Rare Pizza Logo" class="nav-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Rare Pizza</span>
+          <span class="brand-sub">CHHATARPUR • 100% VEG</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Visit Us</a>
+        <a href="https://wa.me/919999999999?text=Hi%20Rare%20Pizza%2C%20I%20want%20to%20place%20an%20order." target="_blank" class="btn btn-primary btn-sm">Order Now</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="veg-badge">
+          <span class="veg-dot"></span> 100% Pure Vegetarian
+        </div>
+        <h1>Fresh &amp; Tasty <br /><span>Artisan Pizza</span> in Chhatarpur.</h1>
+        <p class="hero-desc">
+          Hand-stretched dough, rich tomato sauce, and melted cheese—baked fresh to order for every bite.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Explore Menu</a>
+          <a href="#contact" class="btn btn-outline">Find Us</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="banner-card">
+          <img src="rare_pizza_banner.png" alt="Rare Pizza Fresh and Tasty Banner" class="hero-banner-img" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Menu -->
+  <section id="menu" class="section menu-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">OUR MENU</span>
+        <h2>Crafted for Pizza Lovers</h2>
+        <p>Simple ingredients, bold flavors. Click any pizza to order directly on WhatsApp.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="classic">Classic</button>
+        <button class="filter-btn" data-filter="special">Special</button>
+        <button class="filter-btn" data-filter="sides">Sides</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Classic Margherita -->
+        <article class="menu-card" data-category="classic">
+          <div class="card-top">
+            <span class="veg-icon"><span></span></span>
+            <span class="price">₹149</span>
+          </div>
+          <h3>Classic Margherita</h3>
+          <p>Fresh basil, signature tomato sauce, and 100% mozzarella cheese.</p>
+          <button class="order-link" onclick="orderWhatsApp('Classic Margherita', '₹149')">Order on WhatsApp →</button>
+        </article>
+
+        <!-- Farmhouse Special -->
+        <article class="menu-card" data-category="classic">
+          <div class="card-top">
+            <span class="veg-icon"><span></span></span>
+            <span class="price">₹229</span>
+          </div>
+          <h3>Farmhouse Delight</h3>
+          <p>Crisp onion, capsicum, juicy tomatoes, and grilled mushrooms.</p>
+          <button class="order-link" onclick="orderWhatsApp('Farmhouse Delight', '₹229')">Order on WhatsApp →</button>
+        </article>
+
+        <!-- Peri-Peri Paneer -->
+        <article class="menu-card" data-category="special">
+          <div class="card-top">
+            <span class="veg-icon"><span></span></span>
+            <span class="price">₹269</span>
+          </div>
+          <h3>Peri-Peri Paneer</h3>
+          <p>Spiced paneer cubes, red paprika, golden corn, and smoky peri-peri drizzle.</p>
+          <button class="order-link" onclick="orderWhatsApp('Peri-Peri Paneer', '₹269')">Order on WhatsApp →</button>
+        </article>
+
+        <!-- Rare Supreme -->
+        <article class="menu-card" data-category="special">
+          <div class="card-top">
+            <span class="veg-icon"><span></span></span>
+            <span class="price">₹299</span>
+          </div>
+          <h3>Rare Pizza Supreme</h3>
+          <p>Our loaded house special with olives, jalapeños, paneer, and double cheese.</p>
+          <button class="order-link" onclick="orderWhatsApp('Rare Pizza Supreme', '₹299')">Order on WhatsApp →</button>
+        </article>
+
+        <!-- Golden Corn & Cheese -->
+        <article class="menu-card" data-category="classic">
+          <div class="card-top">
+            <span class="veg-icon"><span></span></span>
+            <span class="price">₹179</span>
+          </div>
+          <h3>Golden Corn &amp; Cheese</h3>
+          <p>Sweet American corn layered generously with creamy mozzarella.</p>
+          <button class="order-link" onclick="orderWhatsApp('Golden Corn & Cheese', '₹179')">Order on WhatsApp →</button>
+        </article>
+
+        <!-- Stuffed Garlic Bread -->
+        <article class="menu-card" data-category="sides">
+          <div class="card-top">
+            <span class="veg-icon"><span></span></span>
+            <span class="price">₹139</span>
+          </div>
+          <h3>Cheesy Garlic Bread</h3>
+          <p>Warm oven-baked garlic bread stuffed with corn, herbs, and melted cheese.</p>
+          <button class="order-link" onclick="orderWhatsApp('Cheesy Garlic Bread', '₹139')">Order on WhatsApp →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section about-section">
+    <div class="container about-grid">
+      <div class="about-logo-wrap">
+        <img src="rare_pizza_logo.png" alt="Rare Pizza Emblem" class="about-logo" />
+      </div>
+      <div class="about-content">
+        <span class="eyebrow">OUR PROMISE</span>
+        <h2>Why Rare Pizza?</h2>
+        <p>
+          At <strong>Rare Pizza, Chhatarpur</strong>, we keep things simple: fresh dough made daily, rich homestyle sauces, and strictly 100% vegetarian toppings. No shortcuts—just hot, fresh &amp; tasty pizza every time.
+        </p>
+        <div class="stats-row">
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Pure Veg</span>
+          </div>
+          <div class="stat">
+            <strong>Fresh</strong>
+            <span>Daily Dough</span>
+          </div>
+          <div class="stat">
+            <strong>Fast</strong>
+            <span>Takeaway &amp; Dine-In</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Location Section -->
+  <section id="contact" class="section contact-section">
+    <div class="container contact-card">
+      <div>
+        <span class="eyebrow">VISIT US</span>
+        <h2>Ready for a Slice?</h2>
+        <p class="contact-item"><strong>Address:</strong> Rare Pizza, Chhatarpur, Madhya Pradesh</p>
+        <p class="contact-item"><strong>Hours:</strong> Open Daily • 11:00 AM – 10:30 PM</p>
+        <p class="contact-item"><strong>Phone / WhatsApp:</strong> +91 99999 99999</p>
+      </div>
+      <div class="contact-actions">
+        <a href="https://wa.me/919999999999?text=Hi%20Rare%20Pizza%20Chhatarpur%2C%20I%20would%20like%20to%20order." target="_blank" class="btn btn-primary">Order on WhatsApp</a>
+        <a href="https://maps.google.com/?q=Chhatarpur+Madhya+Pradesh" target="_blank" class="btn btn-outline">Open in Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Rare Pizza, Chhatarpur. All rights reserved.</p>
+      <p class="credit">Powered by <strong>GMD Technologies</strong></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
