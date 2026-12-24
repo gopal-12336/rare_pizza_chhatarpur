@@ -36,8 +36,7 @@ filterBtns.forEach(btn => {
 });
 
 // WhatsApp Direct Order Helper
-// Replace with Rare Pizza Chhatarpur's real WhatsApp number (with 91 country code)
-const WHATSAPP_NUMBER = '919999999999';
+const WHATSAPP_NUMBER = '917240808810';
 
 function orderWhatsApp(itemName, price) {
   const message = encodeURIComponent(
