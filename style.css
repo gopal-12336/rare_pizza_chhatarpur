@@ -1,14 +1,15 @@
-/* ===== Rare Pizza Minimalist Theme ===== */
+/* ===== Rare Pizza Dark Minimalist Theme ===== */
 :root {
-  --bg: #FAF8F4;          /* Warm minimal off-white */
-  --surface: #FFFFFF;     /* Clean card white */
-  --text: #1F1A17;        /* Soft charcoal ink */
-  --muted: #6A605A;       /* Muted warm gray */
-  --primary: #7A1216;     /* Deep maroon from Rare Pizza logo */
-  --primary-hover: #9B191E;
-  --accent: #E0A422;      /* Golden yellow from Rare Pizza text */
-  --veg: #1A7A38;         /* Pure Veg green */
-  --border: #E8E2D9;
+  --bg: #14110F;          /* Deep warm espresso background */
+  --surface: #1F1A17;     /* Card surface */
+  --surface-alt: #181412; /* Section alternate shade */
+  --text: #F5EFE6;        /* Soft cream text */
+  --muted: #B8ABA0;       /* Warm muted gray */
+  --primary: #9E1B20;     /* Rich crimson maroon */
+  --primary-hover: #C0242A;
+  --accent: #E0A422;      /* Golden amber from Rare Pizza logo */
+  --veg: #2ECC71;         /* Bright veg green for dark bg */
+  --border: #302824;
   --radius: 16px;
 }
 
@@ -35,7 +36,7 @@ h1, h2, h3, .brand-name {
 }
 
 .container {
-  width: min(1120px, 92%);
+  width: min(1160px, 92%);
   margin: 0 auto;
 }
 
@@ -44,8 +45,8 @@ h1, h2, h3, .brand-name {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(250, 248, 244, 0.94);
-  backdrop-filter: blur(10px);
+  background: rgba(20, 17, 15, 0.88);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -68,6 +69,8 @@ h1, h2, h3, .brand-name {
   height: 50px;
   object-fit: contain;
   border-radius: 50%;
+  background: #FFFFFF;
+  padding: 2px;
 }
 
 .brand-text {
@@ -79,7 +82,7 @@ h1, h2, h3, .brand-name {
 .brand-name {
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .brand-sub {
@@ -104,7 +107,7 @@ h1, h2, h3, .brand-name {
 }
 
 .nav-links a:not(.btn):hover {
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .menu-toggle {
@@ -126,7 +129,7 @@ h1, h2, h3, .brand-name {
 /* ===== Buttons ===== */
 .btn {
   display: inline-block;
-  padding: 12px 26px;
+  padding: 12px 28px;
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.95rem;
@@ -149,43 +152,73 @@ h1, h2, h3, .brand-name {
 .btn-primary:hover {
   background: var(--primary-hover);
   border-color: var(--primary-hover);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .btn-outline {
-  background: transparent;
-  color: var(--primary);
-  border: 1.5px solid var(--primary);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
 }
 
 .btn-outline:hover {
-  background: var(--primary);
-  color: #FFFFFF;
+  background: var(--accent);
+  color: #14110F;
 }
 
-/* ===== Hero Section ===== */
+/* ===== Hero Section with Blurred Banner Background ===== */
 .hero {
-  padding: 72px 0 80px;
+  position: relative;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 90px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  align-items: center;
-  gap: 48px;
+.hero-bg-blur {
+  position: absolute;
+  inset: -20px;
+  background-image: url('rare_pizza_banner.png');
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px);
+  transform: scale(1.06);
+  z-index: 0;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 17, 15, 0.68),
+    rgba(20, 17, 15, 0.82)
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
 }
 
 .veg-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #EAF6ED;
+  background: rgba(46, 204, 113, 0.16);
+  border: 1px solid rgba(46, 204, 113, 0.4);
   color: var(--veg);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 999px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .veg-dot {
@@ -196,52 +229,39 @@ h1, h2, h3, .brand-name {
 }
 
 .hero h1 {
-  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 1.12;
   margin-bottom: 18px;
+  color: #FFFFFF;
 }
 
 .hero h1 span {
-  color: var(--primary);
+  color: var(--accent);
   font-style: italic;
 }
 
 .hero-desc {
-  color: var(--muted);
-  font-size: 1.05rem;
-  max-width: 460px;
-  margin-bottom: 30px;
+  color: #E5DCD0;
+  font-size: 1.1rem;
+  max-width: 560px;
+  margin: 0 auto 32px;
 }
 
 .hero-actions {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 14px;
 }
 
-.banner-card {
-  background: var(--surface);
-  padding: 12px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  box-shadow: 0 20px 45px rgba(122, 18, 22, 0.08);
-}
-
-.hero-banner-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 10px;
-}
-
 /* ===== Sections ===== */
 .section {
-  padding: 76px 0;
+  padding: 80px 0;
 }
 
 .section-header {
   text-align: center;
-  max-width: 560px;
+  max-width: 580px;
   margin: 0 auto 36px;
 }
 
@@ -249,7 +269,7 @@ h1, h2, h3, .brand-name {
   display: inline-block;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   color: var(--accent);
   margin-bottom: 8px;
 }
@@ -257,7 +277,7 @@ h1, h2, h3, .brand-name {
 .section-header h2,
 .about-content h2,
 .contact-card h2 {
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
   margin-bottom: 10px;
 }
 
@@ -289,39 +309,65 @@ h1, h2, h3, .brand-name {
 
 .filter-btn.active,
 .filter-btn:hover {
-  background: var(--primary);
-  color: #FFFFFF;
-  border-color: var(--primary);
+  background: var(--accent);
+  color: #14110F;
+  border-color: var(--accent);
 }
 
 /* ===== Menu Grid ===== */
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
 }
 
 .menu-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 26px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.25s, box-shadow 0.25s;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 
 .menu-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 32px rgba(31, 26, 23, 0.06);
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+.card-img-wrap {
+  width: 100%;
+  height: 175px;
+  overflow: hidden;
+  background: #28211E;
+}
+
+.pizza-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.menu-card:hover .pizza-img {
+  transform: scale(1.06);
+}
+
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .veg-icon {
@@ -343,19 +389,20 @@ h1, h2, h3, .brand-name {
 
 .price {
   font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--primary);
+  font-size: 1.18rem;
+  color: var(--accent);
 }
 
 .menu-card h3 {
-  font-size: 1.3rem;
-  margin-bottom: 8px;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
 }
 
 .menu-card p {
   color: var(--muted);
-  font-size: 0.93rem;
-  margin-bottom: 20px;
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+  flex: 1;
 }
 
 .order-link {
@@ -366,17 +413,36 @@ h1, h2, h3, .brand-name {
   font-family: inherit;
   font-weight: 700;
   font-size: 0.9rem;
-  color: var(--primary);
+  color: var(--accent);
   cursor: pointer;
 }
 
 .order-link:hover {
-  color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* ===== Rate Card Notes ===== */
+.menu-notes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 38px;
+}
+
+.note-pill {
+  background: var(--surface);
+  border: 1px dashed var(--accent);
+  color: var(--text);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 
 /* ===== About Section ===== */
 .about-section {
-  background: var(--surface);
+  background: var(--surface-alt);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -397,6 +463,10 @@ h1, h2, h3, .brand-name {
   width: 240px;
   max-width: 100%;
   height: auto;
+  border-radius: 50%;
+  background: #FFFFFF;
+  padding: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 
 .about-content p {
@@ -414,8 +484,8 @@ h1, h2, h3, .brand-name {
 .stat strong {
   display: block;
   font-family: 'Playfair Display', serif;
-  font-size: 1.6rem;
-  color: var(--primary);
+  font-size: 1.7rem;
+  color: var(--accent);
 }
 
 .stat span {
@@ -467,24 +537,20 @@ h1, h2, h3, .brand-name {
 }
 
 /* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 900px) {
-  .hero-grid,
   .about-grid {
     grid-template-columns: 1fr;
     text-align: center;
   }
 
-  .hero-desc {
-    margin: 0 auto 30px;
-  }
-
-  .hero-actions,
   .stats-row {
     justify-content: center;
-  }
-
-  .menu-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 
